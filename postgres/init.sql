@@ -104,3 +104,27 @@ CREATE TABLE user_role (
     -- Clé primaire double : interdit de donner deux fois le même rôle
     PRIMARY KEY (app_user_id, role_id)
 );
+
+
+-- ---------------------------------------------------------------------
+-- 4. Contrôle au retour du matériel
+-- ---------------------------------------------------------------------
+
+-- Fiche de contrôle remplie par le personnel médical
+CREATE TABLE return_inspection (
+    id SERIAL PRIMARY KEY,
+    -- Conforme, Non conforme
+    hygiene_status VARCHAR(20) NOT NULL
+        CHECK (hygiene_status IN ('compliant', 'non_compliant')),
+    observations TEXT, -- facultatif
+    -- Usure faible, moyenne, forte
+    wear_level VARCHAR(20) NOT NULL
+        CHECK (wear_level IN ('low', 'medium', 'high')),
+    -- Remise en circulation, Envoi en réparation, Mise au rebut
+    decision VARCHAR(20) NOT NULL
+        CHECK (decision IN ('return_to_service', 'repair', 'scrap')),
+    inspection_date DATE NOT NULL,
+    -- UNIQUE : une seule fiche de contrôle par prêt
+    loan_id INTEGER NOT NULL UNIQUE REFERENCES loan (id),
+    app_user_id INTEGER NOT NULL REFERENCES app_user (id)
+);
