@@ -43,3 +43,36 @@ CREATE TABLE equipment (
     is_archived BOOLEAN NOT NULL DEFAULT FALSE,
     equipment_model_id INTEGER NOT NULL REFERENCES equipment_model (id)
 );
+
+
+-- ---------------------------------------------------------------------
+-- 2. Bénéficiaires et prêts
+-- ---------------------------------------------------------------------
+
+-- Type de bénéficiaire (particulier, cabinet médical, centre de soins)
+CREATE TABLE beneficiary_type (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Personne ou structure qui emprunte du matériel
+CREATE TABLE beneficiary (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255), -- facultatif
+    phone VARCHAR(20) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    beneficiary_type_id INTEGER NOT NULL REFERENCES beneficiary_type (id)
+);
+
+-- Prêt (ou location) d'un exemplaire à un bénéficiaire
+CREATE TABLE loan (
+    id SERIAL PRIMARY KEY,
+    start_date DATE NOT NULL,
+    expected_end_date DATE NOT NULL,
+    actual_return_date DATE, -- vide tant que le matériel n'est pas rendu
+    price NUMERIC(10, 2), -- montant total, vide pour un prêt gratuit
+    equipment_id INTEGER NOT NULL REFERENCES equipment (id),
+    -- RESTRICT : interdit de supprimer un bénéficiaire qui a déjà un prêt
+    beneficiary_id INTEGER NOT NULL REFERENCES beneficiary (id) ON DELETE RESTRICT
+);
