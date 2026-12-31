@@ -128,3 +128,18 @@ CREATE TABLE return_inspection (
     loan_id INTEGER NOT NULL UNIQUE REFERENCES loan (id),
     app_user_id INTEGER NOT NULL REFERENCES app_user (id)
 );
+
+
+-- ---------------------------------------------------------------------
+-- 5. Données de départ (valeurs du cahier des charges)
+-- ---------------------------------------------------------------------
+
+INSERT INTO role (name) VALUES
+    ('fleet_manager'),       -- Gestionnaire de parc
+    ('beneficiary_manager'), -- Gestionnaire des bénéficiaires
+    ('medical_staff');       -- Personnel Médical
+
+INSERT INTO beneficiary_type (name) VALUES
+    ('individual'),     -- Particulier
+    ('medical_office'), -- Cabinet médical
+    ('care_center');    -- Centre de soins
