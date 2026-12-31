@@ -76,3 +76,31 @@ CREATE TABLE loan (
     -- RESTRICT : interdit de supprimer un bénéficiaire qui a déjà un prêt
     beneficiary_id INTEGER NOT NULL REFERENCES beneficiary (id) ON DELETE RESTRICT
 );
+
+
+-- ---------------------------------------------------------------------
+-- 3. Utilisateurs et rôles
+-- ---------------------------------------------------------------------
+
+-- Utilisateur de l'application ("user" est un mot réservé de PostgreSQL)
+CREATE TABLE app_user (
+    id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL -- jamais le mot de passe en clair
+);
+
+-- Rôle donnant des droits dans l'application
+CREATE TABLE role (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Lien entre utilisateurs et rôles : un utilisateur peut avoir plusieurs rôles
+CREATE TABLE user_role (
+    app_user_id INTEGER NOT NULL REFERENCES app_user (id),
+    role_id INTEGER NOT NULL REFERENCES role (id),
+    -- Clé primaire double : interdit de donner deux fois le même rôle
+    PRIMARY KEY (app_user_id, role_id)
+);
