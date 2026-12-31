@@ -121,6 +121,12 @@ erDiagram
 | `return_inspection.decision` | `return_to_service` | Remise en circulation |
 | | `repair` | Envoi en réparation |
 | | `scrap` | Mise au rebut |
+| `role.name` | `fleet_manager` | Gestionnaire de parc |
+| | `beneficiary_manager` | Gestionnaire des bénéficiaires |
+| | `medical_staff` | Personnel Médical |
+| `beneficiary_type.name` | `individual` | Particulier |
+| | `medical_office` | Cabinet médical |
+| | `care_center` | Centre de soins |
 
 ## Bon à savoir
 
@@ -142,7 +148,7 @@ La structure des tables ne suffit pas à garantir ces règles :
 - Enregistrer un prêt fait passer l'exemplaire à `on_loan`.
 - Un exemplaire `on_loan` ne peut pas être archivé.
 - `expected_end_date` et `actual_return_date` ne peuvent pas être avant `start_date`, et `price` ne peut pas être négatif.
-- Seul un utilisateur ayant le rôle « Personnel Médical » peut valider une fiche de contrôle.
+- Seul un utilisateur ayant le rôle `medical_staff` (Personnel Médical) peut valider une fiche de contrôle.
 - Une fiche de contrôle ne peut être validée que si `actual_return_date` est remplie.
 - Un exemplaire rendu reste `on_loan` jusqu'à la validation de sa fiche.
 - La décision de la fiche change ensuite l'état de l'exemplaire :
